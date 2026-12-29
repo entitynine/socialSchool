@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar — Rede Social ALPEGA</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body class="pagina-auth">
+
+  <main class="cartao-auth">
+    <div class="marca">
+      <img src="/img/logo.webp" alt="Logo da escola ALPEGA ETESAL">
+      <h1>Rede Social ALPEGA</h1>
+      <p>ETESAL — um espaço só para quem é da escola</p>
+    </div>
+
+    <div id="erroLogin" class="mensagem-erro"></div>
+
+    <form id="formLogin">
+      <div class="campo">
+        <label for="nome_usuario">Nome de usuário</label>
+        <input id="nome_usuario" name="nome_usuario" type="text" placeholder="ex.: ana.souza" autocomplete="username" required>
+      </div>
+
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" placeholder="Sua senha" autocomplete="current-password" required>
+      </div>
+
+      <button type="submit" style="width:100%">Entrar</button>
+    </form>
+
+    <p class="rodape-auth">Ainda não tem conta? <a href="/cadastro.html">Criar conta</a></p>
+  </main>
+
+  <script src="/js/comum.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

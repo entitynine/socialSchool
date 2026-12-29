@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rede Social ALPEGA</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+
+  <header class="topo">
+    <img src="/img/logo.webp" alt="Logo ALPEGA ETESAL">
+    <div class="nome-escola">Rede Social ALPEGA<small>ETESAL</small></div>
+    <div class="espaco"></div>
+    <a id="linkAdmin" href="/admin.html" class="botao botao-vermelho botao-pequeno" style="display:none; text-decoration:none;">Painel admin</a>
+    <div class="quem-sou">
+      <div class="avatar" id="avatarTopo"></div>
+      <div>
+        <b id="nomeTopo"></b>
+        <span id="usuarioTopo"></span>
+      </div>
+    </div>
+    <button id="btnSair" class="botao-pequeno">Sair</button>
+  </header>
+
+  <main class="layout">
+
+    <nav class="menu" id="menu">
+      <button data-secao="feed" class="ativo">Início</button>
+      <button data-secao="pessoas">Pessoas <span id="contadorPedidos" class="contador zero">0</span></button>
+      <button data-secao="comunicados">Comunicados <span id="contadorComunicados" class="contador zero">0</span></button>
+      <button data-secao="mensagens">Mensagens <span id="contadorMensagens" class="contador zero">0</span></button>
+      <button data-secao="notificacoes">Notificações <span id="contadorNotificacoes" class="contador zero">0</span></button>
+      <button data-secao="perfil">Meu perfil</button>
+    </nav>
+
+    <div class="coluna">
+
+      <section id="secao-feed" class="secao ativa">
+        <div class="cartao">
+          <h2>No que você está pensando?</h2>
+          <form id="formPost" class="form-post">
+            <textarea id="textoPost" placeholder="Compartilhe algo com a escola..." maxlength="2000"></textarea>
+            <div class="acoes"><button type="submit">Publicar</button></div>
+          </form>
+        </div>
+        <div id="listaPosts"></div>
+      </section>
+
+      <section id="secao-pessoas" class="secao">
+        <div class="cartao">
+          <h2>Pessoas da escola</h2>
+          <p class="subtitulo">Colegas de todas as turmas. Dá para mandar mensagem direta para quem é da sua turma; para as outras turmas, é preciso pedir amizade e a pessoa aceitar.</p>
+          <div id="listaPessoas"></div>
+        </div>
+      </section>
+
+      <section id="secao-comunicados" class="secao">
+        <div class="cartao">
+          <h2>Comunicados</h2>
+          <p class="subtitulo">Avisos oficiais da administração da escola.</p>
+          <div id="listaComunicados"></div>
+        </div>
+      </section>
+
+      <section id="secao-mensagens" class="secao">
+        <div class="cartao">
+          <h2>Mensagens</h2>
+          <p class="subtitulo">Só aparecem aqui colegas da mesma turma e amigos aceitos.</p>
+          <div class="campo" style="max-width: 340px;">
+            <label for="selectNovaConversa">Começar conversa com...</label>
+            <select id="selectNovaConversa"><option value="">Escolha uma pessoa</option></select>
+          </div>
+          <div class="chat">
+            <div class="chat-lista" id="listaConversas"></div>
+            <div class="chat-janela" id="janelaChat">
+              <div class="vazio">Escolha uma conversa ao lado ou comece uma nova.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="secao-notificacoes" class="secao">
+        <div class="cartao">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <h2>Notificações</h2>
+            <button id="btnLerNotificacoes" class="botao-claro botao-pequeno">Marcar todas como lidas</button>
+          </div>
+          <div id="listaNotificacoes"></div>
+        </div>
+      </section>
+
+      <section id="secao-perfil" class="secao">
+        <div class="cartao" id="cartaoPerfil"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/comum.js"></script>
+  <script src="/js/rede.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel da Administração — Rede Social ALPEGA</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+
+  <header class="topo">
+    <img src="/img/logo.webp" alt="Logo ALPEGA ETESAL">
+    <div class="nome-escola">Painel da Administração<small>Rede Social ALPEGA · ETESAL</small></div>
+    <div class="espaco"></div>
+    <a href="/rede.html" class="botao botao-pequeno" style="background:rgba(255,255,255,0.16); text-decoration:none; white-space:nowrap;">Rede social</a>
+    <div class="quem-sou">
+      <div class="avatar" id="avatarTopo"></div>
+      <div>
+        <b id="nomeTopo"></b>
+        <span>@admin</span>
+      </div>
+    </div>
+    <button id="btnSair" class="botao-pequeno">Sair</button>
+  </header>
+
+  <main class="layout-admin">
+
+    <div class="cartoes-resumo">
+      <div class="cartao-numero"><b id="numAlunos">0</b><span>Alunos na base</span></div>
+      <div class="cartao-numero"><b id="numContas">0</b><span>Contas criadas</span></div>
+      <div class="cartao-numero"><b id="numPosts">0</b><span>Posts</span></div>
+      <div class="cartao-numero"><b id="numComunicados">0</b><span>Comunicados</span></div>
+      <div class="cartao-numero vermelho"><b id="numDenuncias">0</b><span>Denúncias abertas</span></div>
+    </div>
+
+    <div class="grade-admin">
+
+      <div>
+        <div class="cartao">
+          <h2>Enviar comunicado</h2>
+          <p class="subtitulo">Escolha para quem o aviso vai. Cada destinatário recebe uma notificação e vê o comunicado na aba "Comunicados".</p>
+
+          <div id="erroComunicado" class="mensagem-erro"></div>
+
+          <form id="formComunicado">
+            <div class="campo">
+              <label for="tituloComunicado">Título</label>
+              <input id="tituloComunicado" maxlength="120" placeholder="ex.: Reunião de pais e responsáveis" required>
+            </div>
+
+            <div class="campo">
+              <label for="textoComunicado">Texto</label>
+              <textarea id="textoComunicado" placeholder="Escreva o comunicado..." required></textarea>
+            </div>
+
+            <div class="linha-dupla">
+              <div class="campo">
+                <label for="tipoPublico">Enviar para</label>
+                <select id="tipoPublico">
+                  <option value="todos">Toda a escola</option>
+                  <option value="curso">Por curso</option>
+                  <option value="classe">Por classe (ano)</option>
+                  <option value="sala">Por sala</option>
+                  <option value="periodo">Por período</option>
+                  <option value="pessoa">Uma pessoa só</option>
+                </select>
+              </div>
+
+              <div class="campo" id="campoValor" style="display:none;">
+                <label for="valorPublico" id="labelValor">Escolha</label>
+                <select id="valorPublico"></select>
+              </div>
+            </div>
+
+            <button type="submit" class="botao-vermelho">Enviar comunicado</button>
+          </form>
+        </div>
+
+        <div class="cartao">
+          <h2>Comunicados enviados</h2>
+          <p class="subtitulo">Quantas pessoas receberam e quantas já leram.</p>
+          <div id="listaComunicadosAdmin"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="cartao">
+          <h2>Denúncias</h2>
+          <p class="subtitulo">Posts que alunos denunciaram. Apague o post ou ignore a denúncia.</p>
+          <div id="listaDenuncias"></div>
+        </div>
+
+        <div class="cartao">
+          <h2>Base de alunos</h2>
+          <p class="subtitulo">Alunos que podem criar conta na rede. Adicione novos alunos aqui para testar.</p>
+
+          <div id="erroAluno" class="mensagem-erro"></div>
+
+          <form id="formAluno">
+            <div class="linha-dupla">
+              <div class="campo">
+                <label for="alunoPrimeiro">Primeiro nome</label>
+                <input id="alunoPrimeiro" placeholder="ex.: Maria" required>
+              </div>
+              <div class="campo">
+                <label for="alunoUltimo">Último nome</label>
+                <input id="alunoUltimo" placeholder="ex.: Silva" required>
+              </div>
+            </div>
+
+            <div class="linha-tripla">
+              <div class="campo">
+                <label for="alunoCurso">Curso</label>
+                <input id="alunoCurso" placeholder="Informática" required>
+              </div>
+              <div class="campo">
+                <label for="alunoClasse">Classe</label>
+                <input id="alunoClasse" placeholder="1º Ano" required>
+              </div>
+              <div class="campo">
+                <label for="alunoSala">Sala</label>
+                <input id="alunoSala" placeholder="A" required>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="alunoPeriodo">Período</label>
+              <input id="alunoPeriodo" placeholder="Manhã" required>
+            </div>
+
+            <button type="submit" class="botao-pequeno">Adicionar aluno</button>
+          </form>
+
+          <div class="tabela-wrap" style="margin-top: 16px;">
+            <table>
+              <thead>
+                <tr><th>Aluno</th><th>Curso / Classe / Sala / Período</th><th>Conta</th></tr>
+              </thead>
+              <tbody id="corpoAlunos"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/comum.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

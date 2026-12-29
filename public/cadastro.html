@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar conta — Rede Social ALPEGA</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body class="pagina-auth">
+
+  <main class="cartao-auth">
+    <div class="marca">
+      <img src="/img/logo.webp" alt="Logo da escola ALPEGA ETESAL">
+      <h1>Criar conta</h1>
+      <p>Seus dados precisam estar na base da escola</p>
+    </div>
+
+    <div id="erroCadastro" class="mensagem-erro"></div>
+
+    <form id="formCadastro">
+      <div class="linha-dupla">
+        <div class="campo">
+          <label for="primeiro_nome">Primeiro nome</label>
+          <input id="primeiro_nome" type="text" placeholder="ex.: Elisa" required>
+        </div>
+        <div class="campo">
+          <label for="ultimo_nome">Último nome</label>
+          <input id="ultimo_nome" type="text" placeholder="ex.: Rocha" required>
+        </div>
+      </div>
+
+      <div class="linha-dupla">
+        <div class="campo">
+          <label for="curso">Curso</label>
+          <select id="curso" required>
+            <option value="">Carregando...</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="classe">Classe</label>
+          <select id="classe" required>
+            <option value="">Carregando...</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="linha-dupla">
+        <div class="campo">
+          <label for="sala">Sala</label>
+          <select id="sala" required>
+            <option value="">Carregando...</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="periodo">Período</label>
+          <select id="periodo" required>
+            <option value="">Carregando...</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="linha-dupla">
+        <div class="campo">
+          <label for="nome_usuario">Escolha um nome de usuário</label>
+          <input id="nome_usuario" type="text" placeholder="ex.: elisa.rocha" required>
+        </div>
+        <div class="campo">
+          <label for="senha">Crie uma senha (mín. 6)</label>
+          <input id="senha" type="password" placeholder="Sua senha" required>
+        </div>
+      </div>
+
+      <button type="submit" style="width:100%">Criar conta</button>
+    </form>
+
+    <p class="rodape-auth">Já tem conta? <a href="/">Entrar</a></p>
+
+    <div class="caixa-dica">
+      <b>Como funciona:</b> só é possível criar conta se o seu primeiro nome, último nome, curso, classe, sala e período
+      estiverem na base de alunos da escola (e ainda sem conta criada).<br>
+      Exemplo: <b>Elisa Rocha</b> — Enfermagem — 1º Ano — A — Manhã.<br>
+      Maiúsculas/minúsculas e acentos não fazem diferença.
+    </div>
+  </main>
+
+  <script src="/js/comum.js"></script>
+  <script src="/js/cadastro.js"></script>
+</body>
+</html>

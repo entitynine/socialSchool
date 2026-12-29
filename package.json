@@ -1,0 +1,14 @@
+{
+  "name": "rede-social-alpega",
+  "version": "1.0.0",
+  "description": "Mini rede social da escola ALPEGA ETESAL (projeto de estudo)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.4"
+  }
+}
